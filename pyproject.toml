@@ -1,0 +1,36 @@
+[project]
+name = "kalman-mtt"
+version = "0.1.0"
+description = "2D multi-target tracking: linear Kalman filters, GNN association with Mahalanobis gating, M-of-N track lifecycle"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Cem C." }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+kalman-mtt = "kalman_mtt.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
